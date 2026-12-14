@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Квартира — планировка и 3D</title>
+<style>/*CSS*/</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z" fill="currentColor"/></svg> Квартира</div>
+  <div class="seg" id="viewSeg" title="Клавиши 1 / 2 / 3">
+    <button data-view="plan">План</button><button data-view="split">План + 3D</button><button data-view="3d">3D</button>
+  </div>
+  <div class="seg" id="modeSeg">
+    <button data-mode="items" title="Двигать мебель и предметы">Мебель</button><button data-mode="walls" title="Менять форму комнат, двигать двери и окна">Стены</button>
+  </div>
+  <div class="spacer"></div>
+  <button id="undo" class="icon" title="Отменить (Ctrl+Z)">↶</button>
+  <button id="redo" class="icon" title="Вернуть (Ctrl+Y)">↷</button>
+  <button id="clutterBtn" class="toggle" title="Показать или спрятать вещи на полу">Беспорядок</button>
+  <div class="menuwrap">
+    <button id="fileBtn">Файл ▾</button>
+    <div id="fileMenu" class="dropdown" hidden>
+      <button data-act="json">Сохранить JSON (для Blender)</button>
+      <button data-act="open">Открыть JSON…</button>
+      <hr>
+      <button data-act="glb">Экспорт 3D-модели (.glb)</button>
+      <button data-act="png">Снимок 3D (.png)</button>
+      <button data-act="svg">План (.svg)</button>
+      <hr>
+      <button data-act="reset" class="danger-text">Сбросить к модели по видео</button>
+    </div>
+  </div>
+  <button id="helpBtn" class="icon" title="Подсказки">?</button>
+</header>
+<main>
+  <aside class="left">
+    <nav id="tabs"><button data-tab="objects">Объекты</button><button data-tab="add">Добавить</button><button data-tab="rooms">Комнаты</button></nav>
+    <div id="leftBody" class="scroll"></div>
+  </aside>
+  <section id="views" class="views">
+    <div class="pane pane-plan">
+      <div id="plan" class="host"></div>
+      <div class="tools"><button id="fitBtn" title="Показать всю квартиру">⤢ Вся квартира</button><button id="labelsBtn" class="on" title="Подписи предметов">Подписи</button></div>
+    </div>
+    <div class="pane pane-3d">
+      <div id="v3dHost" class="host"></div>
+      <div class="tools">
+        <button id="pre34">3/4</button><button id="preTop">Сверху</button><button id="preFront">Сбоку</button>
+        <button id="cutBtn" class="on" title="Срезать стены, чтобы видеть комнаты сверху">Срез стен</button>
+        <button id="walkBtn" title="Прогулка: WASD + мышь, Esc — выход">Прогулка</button>
+      </div>
+      <div id="walkHint" class="walkhint" hidden>W A S D — идти · мышь — смотреть · Shift — быстрее · Esc — выход</div>
+    </div>
+  </section>
+  <aside class="right"><div id="props" class="scroll"></div></aside>
+</main>
+<footer id="status"></footer>
+<div id="modal" hidden></div>
+<div id="toast" hidden></div>
+<input type="file" id="fileInput" accept=".json,application/json" hidden>
+<script>window.__APT__ = /*DATA*/null; window.__FRAMES__ = /*FRAMES*/[];</script>
+<script>/*JS*/</script>
+</body>
+</html>

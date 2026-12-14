@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D-тур по квартире</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px;
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #e9e7e3;
+    background: radial-gradient(1200px 700px at 70% 10%, #2a3438 0%, #15191b 60%, #0f1213 100%); }
+  main { width: min(960px, 100%); display: grid; gap: 28px; }
+  h1 { margin: 0; font-size: clamp(28px, 4vw, 44px); letter-spacing: -0.02em; }
+  p.lead { margin: 6px 0 0; color: #b9b6b0; max-width: 60ch; }
+  .preview { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 16px; background: #222;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, .45); }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  a.card { display: block; padding: 20px 22px; border-radius: 14px; text-decoration: none; color: inherit;
+    background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .09); transition: transform .15s, background .15s; }
+  a.card:hover { transform: translateY(-2px); background: rgba(255, 255, 255, .09); }
+  a.card.primary { background: #f08c2e; color: #1b1206; border-color: transparent; }
+  a.card.primary:hover { background: #f59a42; }
+  .card b { display: block; font-size: 19px; margin-bottom: 4px; }
+  .card span { opacity: .85; font-size: 14.5px; }
+  footer { color: #7f7c77; font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Квартира в 3D</h1>
+    <p class="lead">Двухкомнатная квартира 62 м²: стены и проёмы — по обмерному плану, мебель — как в жизни. Можно пройтись по комнатам или переставить мебель в редакторе.</p>
+  </header>
+  <img class="preview" src="renders/view_34.png" alt="Квартира сверху: общий вид">
+  <div class="cards">
+    <a class="card primary" href="3D-тур.html"><b>3D-тур →</b><span>Прогулка от первого лица: день и вечер, двери и шторы открываются, обзор сверху, миникарта.</span></a>
+    <a class="card" href="Квартира.html"><b>Редактор планировки →</b><span>План и 3D: двигайте, добавляйте и удаляйте мебель, правьте стены. Всё сохраняется в браузере.</span></a>
+  </div>
+  <footer>Работает в браузере, ничего устанавливать не нужно. На телефоне в туре есть джойстик.</footer>
+</main>
+</body>
+</html>
